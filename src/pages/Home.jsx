@@ -1,12 +1,12 @@
 
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/Smart School Connect Logo.png";
 
 function Home() {
     const { isAuthenticated, user, logout } = useAuth();
     const navigate = useNavigate();
 
-    // Clear the user's session and return to the home page.
     const handleLogout = () => {
         logout();
         navigate("/", { replace: true });
@@ -71,7 +71,7 @@ function Home() {
                         className="flex shrink-0 items-center"
                     >
                         <img
-                            src="./src/assets/Smart School Connect Logo.png"
+                            src={logo}
                             alt="Smart School Connect"
                             className="h-14 w-auto max-w-47.5 object-contain sm:h-16 sm:max-w-62.5"
                         />
@@ -113,7 +113,6 @@ function Home() {
 
                         {isAuthenticated ? (
                             <>
-                                {/* Logged-in User Details */}
                                 <div className="hidden text-right sm:block">
                                     <p className="text-sm font-bold text-slate-800">
                                         Welcome, {user?.name}
@@ -129,7 +128,6 @@ function Home() {
                                     {user?.name?.charAt(0)?.toUpperCase() || "U"}
                                 </div>
 
-                                {/* Dashboard Button */}
                                 <Link
                                     to="/dashboard"
                                     className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 sm:px-5"
@@ -137,8 +135,8 @@ function Home() {
                                     Dashboard
                                 </Link>
 
-                                {/* Logout Button */}
                                 <button
+                                    type="button"
                                     onClick={handleLogout}
                                     className="rounded-lg border border-red-200 px-3 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-50 sm:px-5"
                                 >
@@ -147,7 +145,6 @@ function Home() {
                             </>
                         ) : (
                             <>
-                                {/* Login */}
                                 <Link
                                     to="/login"
                                     className="rounded-lg px-3 py-2 text-sm font-semibold text-indigo-600 hover:bg-indigo-50 sm:px-5"
@@ -155,7 +152,6 @@ function Home() {
                                     Login
                                 </Link>
 
-                                {/* Signup */}
                                 <Link
                                     to="/signup"
                                     className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 sm:px-5"
@@ -174,8 +170,6 @@ function Home() {
                 id="home"
                 className="relative isolate overflow-hidden bg-linear-to-br from-indigo-50 via-white to-purple-50"
             >
-
-                {/* Decorative Shapes */}
                 <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-indigo-200/50 blur-3xl"></div>
                 <div className="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-96 w-96 rounded-full bg-purple-200/50 blur-3xl"></div>
 
@@ -201,9 +195,7 @@ function Home() {
                             teachers, and follow student progress—all in one place.
                         </p>
 
-                        {/* Hero Action Buttons */}
                         <div className="mt-9 flex flex-wrap gap-4">
-
                             {isAuthenticated ? (
                                 <Link
                                     to="/dashboard"
@@ -493,7 +485,6 @@ function Home() {
                         </p>
 
                         <div className="mt-8 flex flex-wrap justify-center gap-4">
-
                             {isAuthenticated ? (
                                 <Link
                                     to="/dashboard"
@@ -518,7 +509,6 @@ function Home() {
                                     </Link>
                                 </>
                             )}
-
                         </div>
                     </div>
                 </div>

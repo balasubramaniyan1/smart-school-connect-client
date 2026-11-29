@@ -1,6 +1,7 @@
 
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import logo from "../assets/Smart School Connect Logo.png";
 
 function DashboardLayout({ title, children }) {
     const { user, logout } = useAuth();
@@ -116,12 +117,13 @@ function DashboardLayout({ title, children }) {
             {/* Main Dashboard */}
             <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
 
-                {/* Header */}
+                {/* Sticky Header */}
                 <header className="sticky top-0 z-40 flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 sm:px-8">
 
+                    {/* Logo */}
                     <div className="flex min-w-0 items-center gap-4">
                         <img
-                            src="/src/assets/Smart School Connect Logo.png"
+                            src={logo}
                             alt="Smart School Connect"
                             className="h-14 w-auto max-w-47.5 object-contain sm:max-w-60"
                         />
@@ -191,6 +193,7 @@ function DashboardLayout({ title, children }) {
                     <span>Dashboard</span>
                 </Link>
 
+                {/* Teacher-only Mobile Navigation */}
                 {user?.role === "teacher" && (
                     <>
                         <Link
